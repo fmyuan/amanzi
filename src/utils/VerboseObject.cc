@@ -89,6 +89,15 @@ VerboseObject::VerboseObject(const Comm_ptr_type& comm,
 {
   Teuchos::ParameterList& plist = outer_plist.sublist("verbose object");
 
+  // Make sure we have a unique FancyOStream to work with in this VO -- options
+  // such as "write on rank" are set on the FancyOStream, and so must not be
+  // shared across VOs.  This wraps the underlying std::ostream of the default
+  // OStream (std::cout, or e.g. a logfile set by the ELM-ATS API) so that all
+  // VOs still write to the same place.
+  auto ostream =
+    Teuchos::fancyOStream(Teuchos::VerboseObjectBase::getDefaultOStream()->getOStream());
+  setOverridingOStream(ostream);
+
   // First options that act on this
   // Options from ParameterList
   // -- Set up the VerboseObject header.
