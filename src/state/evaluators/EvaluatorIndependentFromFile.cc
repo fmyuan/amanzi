@@ -246,7 +246,7 @@ EvaluatorIndependentFromFile::LoadFile_(int i)
   // open the file
   Teuchos::RCP<Amanzi::HDF5_MPI> file_input =
     Teuchos::rcp(new Amanzi::HDF5_MPI(val_after_->Comm(), filename_));
-  file_input->open_h5file();
+  file_input->open_h5file(true);
 
   // load the data
   Epetra_MultiVector& vec = *val_after_->ViewComponent(compname_, false);
